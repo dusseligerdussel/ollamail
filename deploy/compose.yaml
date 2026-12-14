@@ -44,7 +44,7 @@ x-backend: &backend
       condition: service_completed_successfully
 
 x-ollama: &ollama
-  image: ${OLLAMA_IMAGE:-ollama/ollama:0.35.0}
+  image: ${OLLAMA_IMAGE:-ollama/ollama:0.40.21}
   restart: unless-stopped
   environment:
     OLLAMA_HOST: 0.0.0.0:11434
@@ -79,7 +79,7 @@ services:
   postgres:
     # Pinned (pgvector version, PostgreSQL major, Debian release): a moving tag could switch
     # the Debian release and with it the glibc collations of an existing database.
-    image: ${POSTGRES_IMAGE:-pgvector/pgvector:0.8.7-pg16-bookworm}
+    image: ${POSTGRES_IMAGE:-pgvector/pgvector:1.0.0-pg16-bookworm}
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-ollamail}
